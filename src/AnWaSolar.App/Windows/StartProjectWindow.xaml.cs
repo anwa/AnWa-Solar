@@ -56,7 +56,7 @@ public partial class StartProjectWindow : ChromeWindow
 
     public ChosenProject? Result { get; private set; }
 
-    /// <summary>Shows the dialog; null when it was cancelled.</summary>
+    /// <summary>Shows the dialog; null when it was cancelled. Without owner it is the start dialog of the application.</summary>
     public static ChosenProject? Choose(Window? owner, IProjectService projects, ISettingsService settings, ILogger logger)
     {
         var window = new StartProjectWindow(projects, settings, logger);
@@ -67,10 +67,23 @@ public partial class StartProjectWindow : ChromeWindow
         }
         else
         {
+            // At start there is no main window yet: the dialog needs its own taskbar button, and it brings itself to the
+            // front once, also when another process (for example the setup) started the application.
             window.CancelButton.Content = L.T("Exit");
+            window.ShowInTaskbar = true;
+            window.Topmost = true;
+            window.ContentRendered += OnFirstRendered;
         }
 
         return window.ShowDialog() == true ? window.Result : null;
+    }
+
+    private static void OnFirstRendered(object? sender, EventArgs e)
+    {
+        var window = (Window)sender!;
+        window.ContentRendered -= OnFirstRendered;
+        window.Activate();
+        window.Topmost = false;
     }
 
     private sealed record Item(ProjectInfo Info, bool Last)
