@@ -2,6 +2,10 @@
 
 All user-visible changes of AnWa-Solar.
 
+## v1.1.1 (2026-12-28)
+
+- Fixed: Started at the end of the setup ("Launch AnWa-Solar"), the project dialog opened behind the setup and other windows and had no taskbar button. It now has a taskbar button and comes to the front.
+
 ## v1.1.0 (2026-11-25)
 
 - Changed: The shipped PV modules are three series checked by the user against their datasheets: AIKO AIKO-A-MAH60Db (495–520 W), Ja-Solar JAM54D40 LB (440–465 W) and Trina TSM-NEG9R.28 (440–470 W), each with all power classes, the max. series fuse rating where the datasheet states it and the module leads. The outdated single-model series (Ja-Solar JAM54D40-LB, Trina TSM-NEG9R.25) are removed; AIKO-A500-MAH60Db now has Impp 13.2 A and a max. operating temperature of 70 °C as in its datasheet. Projects that use a removed module keep their copied values and say so.
