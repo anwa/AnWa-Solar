@@ -56,6 +56,8 @@ $env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
 & "C:\Program Files\AnWa-Solar\AnWa-Solar.exe"
 ```
 
+Fehlt der Ordner, wird er angelegt. Der Wert muss ein vollständiger Pfad sein und darf Variablen wie `%USERPROFILE%` enthalten. Ist der Ordner nicht verwendbar, meldet AnWa-Solar das und startet nicht; es verwendet nie stattdessen deine normalen Daten.
+
 Ohne die Variable verwendet AnWa-Solar wieder deine normalen Daten.
 
 Bei der Deinstallation von AnWa-Solar bleibt der Ordner `%LOCALAPPDATA%\AnWa-Solar` erhalten. Lösche ihn von Hand, um deine Einstellungen, Logs und eigenen Stammdaten zu entfernen.

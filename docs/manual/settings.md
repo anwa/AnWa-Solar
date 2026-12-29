@@ -56,6 +56,8 @@ $env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
 & "C:\Program Files\AnWa-Solar\AnWa-Solar.exe"
 ```
 
+The folder is created when it is missing. The value must be a full path and may contain variables such as `%USERPROFILE%`. When the folder cannot be used, AnWa-Solar says so and does not start; it never uses your normal data instead.
+
 Without the variable, AnWa-Solar uses your usual data again.
 
 Uninstalling AnWa-Solar keeps the folder `%LOCALAPPDATA%\AnWa-Solar`. Delete it by hand to remove your settings, logs and own master data.

@@ -206,9 +206,57 @@ public sealed class UserDataLocation : IUserDataLocation
 {
     public const string OverrideVariable = "ANWA_SOLAR_DATA";
 
-    public string DirectoryPath { get; } = Environment.GetEnvironmentVariable(OverrideVariable) is { } folder && !string.IsNullOrWhiteSpace(folder)
-        ? Path.GetFullPath(folder)
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AnWa-Solar");
+    private readonly bool _overridden;
+
+    /// <exception cref="IOException">The folder in the environment variable is not a full path.</exception>
+    public UserDataLocation()
+    {
+        string? value = Environment.GetEnvironmentVariable(OverrideVariable);
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            DirectoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AnWa-Solar");
+            return;
+        }
+
+        // A relative path would depend on how the application is started, so it is rejected instead of guessed.
+        string folder = Environment.ExpandEnvironmentVariables(value.Trim());
+        if (!Path.IsPathFullyQualified(folder))
+        {
+            throw new IOException(L.F($"The environment variable {OverrideVariable} contains \"{folder}\", which is not a full path. Enter a full path, for example D:\\Demo\\AnWa-Solar, or remove the variable."));
+        }
+
+        _overridden = true;
+        DirectoryPath = Path.GetFullPath(folder);
+    }
+
+    public string DirectoryPath { get; }
+
+    /// <summary>
+    /// The data folder, created when it is missing. A folder of the environment variable must also be writable; it is
+    /// never replaced by the user's own data folder.
+    /// </summary>
+    /// <exception cref="IOException">The folder cannot be used; the message is for the user.</exception>
+    public static UserDataLocation Open()
+    {
+        var location = new UserDataLocation();
+        try
+        {
+            Directory.CreateDirectory(location.DirectoryPath);
+            if (location._overridden)
+            {
+                string probe = Path.Combine(location.DirectoryPath, $"{Guid.NewGuid():N}.tmp");
+                using FileStream stream = new(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
+            }
+
+            return location;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            throw new IOException(location._overridden
+                ? L.F($"The folder \"{location.DirectoryPath}\" of the environment variable {OverrideVariable} cannot be used: {ex.Message} Correct the folder or remove the variable.")
+                : L.F($"The data folder \"{location.DirectoryPath}\" cannot be used: {ex.Message}"), ex);
+        }
+    }
 }
 
 #endregion

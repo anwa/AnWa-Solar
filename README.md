@@ -89,7 +89,7 @@ Values come from the manufacturer datasheets and may be decimal numbers. Every e
 
 ### Another data folder
 
-The environment variable `ANWA_SOLAR_DATA` replaces the data folder `%LOCALAPPDATA%\AnWa-Solar` (settings, projects, own master data, logs, WebView2 data), for example for screenshots with demo data or test runs that must not touch the real projects. The folder is created when it is missing. Set only for one PowerShell session:
+The environment variable `ANWA_SOLAR_DATA` replaces the data folder `%LOCALAPPDATA%\AnWa-Solar` (settings, projects, own master data, logs, WebView2 data), for example for screenshots with demo data or test runs that must not touch the real projects. The folder is created when it is missing. The value must be a full path and may contain variables such as `%USERPROFILE%`. When the folder cannot be used, AnWa-Solar says so and does not start; it never uses your normal data instead. Set only for one PowerShell session:
 
 ```powershell
 $env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
