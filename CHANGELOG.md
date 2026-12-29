@@ -2,7 +2,7 @@
 
 All user-visible changes of AnWa-Solar.
 
-## Unreleased
+## v1.2.1 (2026-12-29)
 
 - Fixed: When the folder in `ANWA_SOLAR_DATA` cannot be created or written, AnWa-Solar ended at the start without a message. It now names the variable, the folder and the reason, and does not use the normal data folder instead.
 - Fixed: Variables such as `%USERPROFILE%` in `ANWA_SOLAR_DATA` are expanded. A path that is not a full path is rejected with a message; it depended on how AnWa-Solar was started.
