@@ -192,17 +192,23 @@ public interface ISettingsService
     bool SaveLastSelection(LastSelection selection);
 }
 
-/// <summary>Folder for per-user data (settings and logs).</summary>
+/// <summary>Folder for per-user data: settings, projects, own master data, logs and WebView2 data.</summary>
 public interface IUserDataLocation
 {
     string DirectoryPath { get; }
 }
 
-/// <summary><c>%LOCALAPPDATA%\AnWa-Solar</c>.</summary>
+/// <summary>
+/// <c>%LOCALAPPDATA%\AnWa-Solar</c>, or the folder in the environment variable <see cref="OverrideVariable"/>, which
+/// test runs and screenshots with demo data use so that they never touch the user's data.
+/// </summary>
 public sealed class UserDataLocation : IUserDataLocation
 {
-    public string DirectoryPath { get; } =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AnWa-Solar");
+    public const string OverrideVariable = "ANWA_SOLAR_DATA";
+
+    public string DirectoryPath { get; } = Environment.GetEnvironmentVariable(OverrideVariable) is { } folder && !string.IsNullOrWhiteSpace(folder)
+        ? Path.GetFullPath(folder)
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AnWa-Solar");
 }
 
 #endregion

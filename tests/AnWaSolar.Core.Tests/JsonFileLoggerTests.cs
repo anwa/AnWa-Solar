@@ -1,6 +1,7 @@
 using System.Text.Json;
 
 using AnWaSolar.Core.Logging;
+using AnWaSolar.Core.Services;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -25,7 +26,7 @@ public sealed class JsonFileLoggerTests : IDisposable
         IConfiguration configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?> { ["AnWaSolar:LogDirectory"] = _directory })
             .Build();
-        var pathProvider = new LogFilePathProvider(configuration);
+        var pathProvider = new LogFilePathProvider(configuration, new UserDataLocation());
         using var provider = new JsonFileLoggerProvider(pathProvider, new JsonSerializerOptions());
 
         const int Threads = 8;

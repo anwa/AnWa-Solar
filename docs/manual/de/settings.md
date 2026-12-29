@@ -49,4 +49,13 @@ Einstellungen älterer Versionen werden beim ersten Start automatisch übernomme
 
 Das Fenster **Über** zeigt die genauen Pfade auf deinem Computer; **Kopieren** kopiert sie in die Zwischenablage.
 
+Die Umgebungsvariable `ANWA_SOLAR_DATA` ersetzt den Ordner `%LOCALAPPDATA%\AnWa-Solar` durch einen anderen, zum Beispiel um AnWa-Solar mit Demodaten zu benutzen, ohne deine Projekte zu berühren. Setze sie, bevor du AnWa-Solar startest, zum Beispiel in PowerShell:
+
+```powershell
+$env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
+& "C:\Program Files\AnWa-Solar\AnWa-Solar.exe"
+```
+
+Ohne die Variable verwendet AnWa-Solar wieder deine normalen Daten.
+
 Bei der Deinstallation von AnWa-Solar bleibt der Ordner `%LOCALAPPDATA%\AnWa-Solar` erhalten. Lösche ihn von Hand, um deine Einstellungen, Logs und eigenen Stammdaten zu entfernen.

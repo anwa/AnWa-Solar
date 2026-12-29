@@ -49,4 +49,13 @@ Settings of older versions are taken over automatically on the first start; the 
 
 The **About** window shows the exact paths on your computer; **Copy** copies them to the clipboard.
 
+The environment variable `ANWA_SOLAR_DATA` replaces the folder `%LOCALAPPDATA%\AnWa-Solar` with another one, for example to try AnWa-Solar with demo data without touching your projects. Set it before you start AnWa-Solar, for example in PowerShell:
+
+```powershell
+$env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
+& "C:\Program Files\AnWa-Solar\AnWa-Solar.exe"
+```
+
+Without the variable, AnWa-Solar uses your usual data again.
+
 Uninstalling AnWa-Solar keeps the folder `%LOCALAPPDATA%\AnWa-Solar`. Delete it by hand to remove your settings, logs and own master data.
