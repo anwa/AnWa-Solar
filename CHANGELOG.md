@@ -2,7 +2,7 @@
 
 All user-visible changes of AnWa-Solar.
 
-## Unreleased
+## v1.2.0 (2026-12-29)
 
 - New: The environment variable `ANWA_SOLAR_DATA` replaces the data folder `%LOCALAPPDATA%\AnWa-Solar` (settings, projects, own master data, logs, WebView2 data), for example for screenshots with demo data that must not touch the real projects.
 - New: The README is available in German (`README.de.md`).
