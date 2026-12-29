@@ -3,6 +3,8 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 
+using AnWaSolar.Core.Services;
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -17,10 +19,14 @@ public class LogFilePathProvider : ILogFilePathProvider
 {
     private readonly string _logDir;
 
-    public LogFilePathProvider(IConfiguration cfg)
+    /// <summary>The configured log folder, otherwise <c>logs</c> in the per-user data folder.</summary>
+    public LogFilePathProvider(IConfiguration cfg, IUserDataLocation userData)
     {
-        var path = cfg["AnWaSolar:LogDirectory"] ?? "%LOCALAPPDATA%/AnWa-Solar/logs";
-        _logDir = Environment.ExpandEnvironmentVariables(path);
+        ArgumentNullException.ThrowIfNull(cfg);
+        ArgumentNullException.ThrowIfNull(userData);
+        _logDir = cfg["AnWaSolar:LogDirectory"] is { } configured
+            ? Environment.ExpandEnvironmentVariables(configured)
+            : Path.Combine(userData.DirectoryPath, "logs");
         Directory.CreateDirectory(_logDir);
     }
 
