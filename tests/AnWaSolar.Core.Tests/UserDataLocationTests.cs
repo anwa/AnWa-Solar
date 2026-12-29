@@ -48,6 +48,57 @@ public sealed class UserDataLocationTests : IDisposable
     }
 
     [Fact]
+    public void Variables_in_the_folder_are_expanded()
+    {
+        Environment.SetEnvironmentVariable(UserDataLocation.OverrideVariable, @"%LOCALAPPDATA%\SolarDemo");
+
+        Assert.Equal(Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")!, "SolarDemo"), new UserDataLocation().DirectoryPath);
+    }
+
+    [Theory]
+    [InlineData("Demo")]
+    [InlineData(@"\Demo")]
+    [InlineData("D:Demo")]
+    [InlineData(@"%ANWA_SOLAR_UNKNOWN%\Demo")]
+    [InlineData("\"D:\\Demo\"")]
+    public void A_folder_without_full_path_is_rejected(string value)
+    {
+        Environment.SetEnvironmentVariable(UserDataLocation.OverrideVariable, value);
+
+        IOException error = Assert.Throws<IOException>(() => new UserDataLocation());
+
+        Assert.Contains(UserDataLocation.OverrideVariable, error.Message, StringComparison.Ordinal);
+        Assert.Contains(value, error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Open_creates_the_folder_and_leaves_no_file()
+    {
+        Environment.SetEnvironmentVariable(UserDataLocation.OverrideVariable, _folder);
+
+        Assert.Equal(_folder, UserDataLocation.Open().DirectoryPath);
+
+        Assert.True(Directory.Exists(_folder));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(_folder));
+    }
+
+    [Fact]
+    public void Open_names_the_variable_and_the_folder_that_cannot_be_created()
+    {
+        // A file in the place of the parent folder fails for every user, also with administrator rights.
+        Directory.CreateDirectory(_folder);
+        string file = Path.Combine(_folder, "file");
+        File.WriteAllText(file, string.Empty);
+        string folder = Path.Combine(file, "data");
+        Environment.SetEnvironmentVariable(UserDataLocation.OverrideVariable, folder);
+
+        IOException error = Assert.Throws<IOException>(UserDataLocation.Open);
+
+        Assert.Contains(UserDataLocation.OverrideVariable, error.Message, StringComparison.Ordinal);
+        Assert.Contains(folder, error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Settings_projects_master_data_and_logs_use_the_replaced_folder()
     {
         Environment.SetEnvironmentVariable(UserDataLocation.OverrideVariable, _folder);

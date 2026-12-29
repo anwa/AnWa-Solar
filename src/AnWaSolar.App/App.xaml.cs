@@ -3,6 +3,8 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 
+using AnWaSoft.Design.Wpf.Controls;
+using AnWaSoft.Design.Wpf.Status;
 using AnWaSoft.Design.Wpf.Theming;
 
 using AnWaSolar.Core;
@@ -26,6 +28,20 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // The data folder comes first: settings, logs and projects need it.
+        L.SetLanguage(WindowsLanguage());
+        UserDataLocation userData;
+        try
+        {
+            userData = UserDataLocation.Open();
+        }
+        catch (IOException ex)
+        {
+            ShowStartError(ex.Message);
+            Shutdown(1);
+            return;
+        }
 
         var builder = Host.CreateApplicationBuilder();
 
@@ -56,7 +72,7 @@ public partial class App : Application
 
         // Services
         builder.Services.AddSingleton<IMarkdownService, MarkdownService>();
-        builder.Services.AddSingleton<IUserDataLocation, UserDataLocation>();
+        builder.Services.AddSingleton<IUserDataLocation>(userData);
         builder.Services.AddSingleton<ISettingsService, SettingsService>();
         builder.Services.AddSingleton<IProjectService, ProjectService>();
 
@@ -75,7 +91,7 @@ public partial class App : Application
 
         // Language and number format of the preferences (default: the Windows display language), before any window.
         AppPreferences preferences = _host.Services.GetRequiredService<ISettingsService>().LoadPreferences();
-        L.SetLanguage(preferences.Language ?? (System.Globalization.CultureInfo.InstalledUICulture.TwoLetterISOLanguageName == L.German ? L.German : L.English));
+        L.SetLanguage(preferences.Language ?? WindowsLanguage());
         System.Globalization.CultureInfo culture = L.Culture;
         System.Globalization.CultureInfo.DefaultThreadCurrentCulture = culture;
         System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = culture;
@@ -113,6 +129,25 @@ public partial class App : Application
         MainWindow = main;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         main.Show();
+    }
+
+    private static string WindowsLanguage() =>
+        System.Globalization.CultureInfo.InstalledUICulture.TwoLetterISOLanguageName == L.German ? L.German : L.English;
+
+    // Without a data folder there is no log, so the dialog is the only place that says why the start failed.
+    private void ShowStartError(string message)
+    {
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        MessageDialog dialog = MessageDialog.Create(L.F($"AnWa-Solar cannot start.\n\n{message}"), "AnWa-Solar", StatusKind.Error, "OK");
+        dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        dialog.ShowInTaskbar = true;
+        dialog.Topmost = true;
+        dialog.ContentRendered += (_, _) =>
+        {
+            dialog.Activate();
+            dialog.Topmost = false;
+        };
+        dialog.ShowDialog();
     }
 
     // Versions before projects kept the design in the settings; it becomes the first project.

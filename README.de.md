@@ -89,7 +89,7 @@ Die Werte stammen aus den Datenblättern der Hersteller und dürfen Dezimalzahle
 
 ### Anderer Datenordner
 
-Die Umgebungsvariable `ANWA_SOLAR_DATA` ersetzt den Datenordner `%LOCALAPPDATA%\AnWa-Solar` (Einstellungen, Projekte, eigene Stammdaten, Logs, WebView2-Daten), zum Beispiel für Screenshots mit Demodaten oder für Testläufe, die die echten Projekte nicht berühren dürfen. Fehlt der Ordner, wird er angelegt. Nur für eine PowerShell-Sitzung gesetzt:
+Die Umgebungsvariable `ANWA_SOLAR_DATA` ersetzt den Datenordner `%LOCALAPPDATA%\AnWa-Solar` (Einstellungen, Projekte, eigene Stammdaten, Logs, WebView2-Daten), zum Beispiel für Screenshots mit Demodaten oder für Testläufe, die die echten Projekte nicht berühren dürfen. Fehlt der Ordner, wird er angelegt. Der Wert muss ein vollständiger Pfad sein und darf Variablen wie `%USERPROFILE%` enthalten. Ist der Ordner nicht verwendbar, meldet AnWa-Solar das und startet nicht; es verwendet nie stattdessen deine normalen Daten. Nur für eine PowerShell-Sitzung gesetzt:
 
 ```powershell
 $env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"

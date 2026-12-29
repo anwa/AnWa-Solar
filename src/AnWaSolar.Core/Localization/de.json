@@ -825,5 +825,9 @@
   "The hidden series could not be restored.\n\n{0}": "Die ausgeblendeten Serien konnten nicht wiederhergestellt werden.\n\n{0}",
   "Show the hidden shipped series again": "Die ausgeblendeten mitgelieferten Serien wieder anzeigen",
   "Restore shipped series": "Mitgelieferte Serien wiederherstellen",
-  "File cannot be read ({0}); no shipped series is hidden.": "Datei nicht lesbar ({0}); keine mitgelieferte Serie wird ausgeblendet."
+  "File cannot be read ({0}); no shipped series is hidden.": "Datei nicht lesbar ({0}); keine mitgelieferte Serie wird ausgeblendet.",
+  "AnWa-Solar cannot start.\n\n{0}": "AnWa-Solar kann nicht starten.\n\n{0}",
+  "The environment variable {0} contains \"{1}\", which is not a full path. Enter a full path, for example D:\\Demo\\AnWa-Solar, or remove the variable.": "Die Umgebungsvariable {0} enthält \"{1}\", das ist kein vollständiger Pfad. Trage einen vollständigen Pfad ein, zum Beispiel D:\\Demo\\AnWa-Solar, oder entferne die Variable.",
+  "The folder \"{0}\" of the environment variable {1} cannot be used: {2} Correct the folder or remove the variable.": "Der Ordner \"{0}\" der Umgebungsvariable {1} kann nicht verwendet werden: {2} Korrigiere den Ordner oder entferne die Variable.",
+  "The data folder \"{0}\" cannot be used: {1}": "Der Datenordner \"{0}\" kann nicht verwendet werden: {1}"
 }
