@@ -1,6 +1,8 @@
 # AnWa-Solar
 
-AnWa-Solar is a Windows desktop application for designing PV strings. It checks the strings of each MPPT input of an inverter against the inverter limits (voltage, current, power, MPPT range) over a cell temperature range and creates a Markdown report. Calculation parameters and the last selection are stored per user.
+**English** | [Deutsch](README.de.md)
+
+AnWa-Solar is a Windows desktop application for designing PV strings. It checks the strings of each MPPT input of an inverter against the inverter limits (voltage, current, power, MPPT range) over a cell temperature range and creates a Markdown report. Every design is saved automatically as a project.
 
 It also checks the AC side and the grid connection, sizes cables and fuses, and checks a battery bank against the battery input of a hybrid inverter.
 
@@ -76,13 +78,25 @@ Values come from the manufacturer datasheets and may be decimal numbers. Every e
 ## Settings
 
 - User settings are stored in `%LOCALAPPDATA%\AnWa-Solar\settings.json` (schema version 2):
-  - `Parameters`: `MinTempC`, `MaxTempC`, `SafetyMarginPct`
-  - `LastSelection`: the inverter (`Manufacturer`, `Model`) and per MPPT the module reference, `ModulesPerString`, `ParallelStrings` and `IsEnabled`
   - `Theme`: `System`, `Light` or `Dark`
+  - `RecentProjects`: the five most recently opened projects
+  - `Preferences`: the settings page (language, projects and export folder, defaults of new projects)
+- The design (parameters, inverter, strings, cables, battery) is saved in the project. The design that versions before 0.19.0 kept in `settings.json` becomes the first project.
 - Changes are saved automatically, at the latest 0.5 s after the last change and when the window closes. The file is written atomically.
 - An unreadable `settings.json` is kept as `settings.json.invalid-<timestamp>` and the defaults are used.
 - Older settings are taken over automatically: `settings.json` of schema version 1 (versions 0.5.0 and 0.6.0) is converted on the first start, and without `settings.json` the values are imported once from the `appsettings.json` next to the executable, where versions up to 0.4.0 stored them.
 - `appsettings.json` next to the executable only holds application defaults and is never written: `AnWaSolar:Markdown:UseAdvancedExtensions` (enables tables and formulas in the report, default `true`) and, optionally, `AnWaSolar:LogDirectory`.
+
+### Another data folder
+
+The environment variable `ANWA_SOLAR_DATA` replaces the data folder `%LOCALAPPDATA%\AnWa-Solar` (settings, projects, own master data, logs, WebView2 data), for example for screenshots with demo data or test runs that must not touch the real projects. The folder is created when it is missing. Set only for one PowerShell session:
+
+```powershell
+$env:ANWA_SOLAR_DATA = "D:\Demo\AnWa-Solar"
+& "C:\Program Files\AnWa-Solar\AnWa-Solar.exe"
+```
+
+A projects folder chosen on the settings page and a configured `AnWaSolar:LogDirectory` still take precedence for the projects and the logs; a new data folder starts without a chosen projects folder.
 
 ## Logging
 
