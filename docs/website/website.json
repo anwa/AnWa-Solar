@@ -1,0 +1,117 @@
+{
+  "slug": "anwa-solar",
+  "reviewed": "1.2.2",
+  "name": "AnWa-Solar",
+  "order": 20,
+  "license": "GPL-3.0",
+  "github": "https://github.com/anwa/AnWa-Solar",
+  "platforms": "Windows 11 (x64)",
+  "icon": "src/AnWaSolar.App/Resources/AppIcon.ico",
+  "formulas": true,
+  "category": {
+    "de": "Energie",
+    "en": "Energy"
+  },
+  "status": {
+    "de": "Ausgereift",
+    "en": "Mature"
+  },
+  "tagline": {
+    "de": "Legt PV-Strings aus und prüft sie gegen Wechselrichter, Kabel, Sicherungen, Netzanschluss und Batterie.",
+    "en": "Designs PV strings and checks them against inverter, cables, fuses, grid connection and battery."
+  },
+  "notice": {
+    "de": "Planungshilfe. Die Auslegung und der Anschluss gehören in die Hand einer Elektrofachkraft.",
+    "en": "A planning aid. Design approval and connection are the job of a qualified electrician."
+  },
+  "changelog_language": "en",
+  "screenshots": [
+    {
+      "path": {
+        "de": "screenshots/main.de.png",
+        "en": "screenshots/main.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Stringberechnung mit allen Grenzwerten",
+        "en": "String calculation with all limits"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/limit.de.png",
+        "en": "screenshots/limit.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Zu viele Module: Das Programm sagt, was zu ändern ist",
+        "en": "Too many modules: the program says what to change"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/cables.de.png",
+        "en": "screenshots/cables.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Netzanschluss, Batterie, Kabel und Sicherungen",
+        "en": "Grid connection, battery, cables and fuses"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/report.de.png",
+        "en": "screenshots/report.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Bericht mit Formeln und eingesetzten Regeln",
+        "en": "Report with formulas and the rules applied"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/database.de.png",
+        "en": "screenshots/database.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Komponentendatenbank",
+        "en": "Component database"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/import.de.png",
+        "en": "screenshots/import.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Werte aus einem Datenblatt übernehmen",
+        "en": "Taking values from a datasheet"
+      }
+    },
+    {
+      "path": {
+        "de": "screenshots/dark.de.png",
+        "en": "screenshots/dark.en.png"
+      },
+      "own": true,
+      "title": {
+        "de": "Dunkle Darstellung",
+        "en": "Dark mode"
+      }
+    }
+  ],
+  "manuals": {
+    "de": {
+      "kind": "toc",
+      "path": "docs/manual/de"
+    },
+    "en": {
+      "kind": "toc",
+      "path": "docs/manual"
+    }
+  }
+}
