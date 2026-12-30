@@ -6,7 +6,7 @@ param([Parameter(Mandatory)][string]$Exe, [ValidateSet('de', 'en')][string]$Lang
 . "$PSScriptRoot\..\program.ps1"
 $folder = @{ de = 'intro'; en = 'intro-en' }[$Language]
 $t = @{
-    de = @{ Zip = 'Projekt exportieren'; Pdf = 'PDF exportieren'; Theme = 'Design'; Manual = 'Handbuch'; ManualTitle = 'Handbuch' }
+    de = @{ Zip = 'Projekt exportieren'; Pdf = 'PDF exportieren'; Theme = 'Design'; Manual = 'Handbuch'; ManualTitle = 'AnWa-Solar Handbuch' }
     en = @{ Zip = 'Export project'; Pdf = 'Export PDF'; Theme = 'Theme'; Manual = 'Manual'; ManualTitle = 'AnWa-Solar Manual' }
 }[$Language]
 
