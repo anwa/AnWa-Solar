@@ -1,0 +1,205 @@
+{
+  "product": "AnWa-Solar",
+  "version": "1.2.2",
+  "maxSeconds": 300,
+  "voiceNote": "Sprecherstimmen künstlich erzeugt",
+  "languages": [
+    {
+      "id": "de",
+      "track": "Deutsch",
+      "iso": "deu",
+      "voice": "rKiu7lQ4c5P3az3745s3",
+      "voiceName": "Carla Blum"
+    },
+    {
+      "id": "by",
+      "track": "Bairisch",
+      "iso": "bar",
+      "voice": "1kRkkTk6CySAmbtAq5Qe",
+      "voiceName": "Bettina Bayrisch"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "Passt der String?",
+      "clip": "main",
+      "card": true,
+      "text": {
+        "de": "Wie viele Solarmodule darfst du in Reihe schalten, und verträgt der Wechselrichter das auch an einem eiskalten Morgen? AnWa-Solar rechnet es dir aus.",
+        "by": "Servus! Wia vui Solarmodule derfst in Reihe schoitn, und hoit der Wechselrichter des aa an am eiskoidn Morgn aus? AnWa-Solar rechnet's da aus."
+      }
+    },
+    {
+      "title": "Projekte",
+      "clip": "projects",
+      "text": {
+        "de": "Jede Anlage ist ein eigenes Projekt, mit Kunde, Adresse und Notiz. Beim Start öffnest du das letzte oder legst ein neues an. Gespeichert wird automatisch.",
+        "by": "Jede Anlag is a eigenes Projekt, mit Kunde, Adress und Notiz. Beim Start machst as letzte auf oda legst a neis o. Gspeichert werd automatisch."
+      }
+    },
+    {
+      "title": "Wechselrichter und Module",
+      "clip": "main",
+      "then": {
+        "clip": "strings",
+        "at": 0.4
+      },
+      "text": {
+        "de": "Du wählst den Wechselrichter und für jeden Eingang ein Modul. Mit den Reglern stellst du ein, wie viele Module in einem String sitzen und wie viele Strings parallel laufen.",
+        "by": "Du suachst da an Wechselrichter aus und fia jedn Eingang a Modul. Mit de Regler stellst ei, wia vui Module in am String sitzn und wia vui Strings parallel laffa."
+      }
+    },
+    {
+      "title": "Sofort das Ergebnis",
+      "clip": "strings",
+      "marks": [
+        {
+          "point": "m-window",
+          "from": 0.25,
+          "to": 0.62
+        }
+      ],
+      "text": {
+        "de": "Das Ergebnis siehst du sofort. Der Balken zeigt, ob die Spannung im Arbeitsbereich des Wechselrichters liegt, bei Kälte und bei Hitze. Darunter stehen Spannung, Strom und Leistung mit ihren Grenzen.",
+        "by": "As Ergebnis siehgst sofort. Da Balkn zoagt, ob de Spannung im Arbeitsbereich vom Wechselrichter liegt, bei da Kältn und bei da Hitz. Drunta stengan Spannung, Strom und Leistung mit eahnane Grenzn."
+      }
+    },
+    {
+      "title": "Zu viele Module",
+      "clip": "limit",
+      "marks": [
+        {
+          "point": "m-notes",
+          "from": 0.35,
+          "to": 0.95
+        }
+      ],
+      "text": {
+        "de": "Sind es zu viele Module, wird es rot. Das Programm sagt dir, welche Grenze verletzt ist, und wie viele Module höchstens gehen.",
+        "by": "San's z'vui Module, werd's rot. As Programm sogt da, wos fia a Grenz verletzt is, und wia vui Module höchstens genga."
+      }
+    },
+    {
+      "title": "Sicherheitsabschlag",
+      "clip": "cables-end",
+      "marks": [
+        {
+          "point": "m-limits",
+          "from": 0.3,
+          "to": 0.95
+        }
+      ],
+      "text": {
+        "de": "Temperaturen und Sicherheitsabschlag legst du selbst fest. Hier siehst du die Werte aus dem Datenblatt, und daneben die strengeren Grenzen, mit denen gerechnet wird.",
+        "by": "Temperaturen und Sicherheitsabschlag legst selba fest. Do siehgst de Werte aus'm Datenblatt, und danebn de strengern Grenzn, mit dene grechnet werd."
+      }
+    },
+    {
+      "title": "Netzanschluss",
+      "clip": "cables",
+      "marks": [
+        {
+          "point": "m-grid",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "de": "Auch der Netzanschluss wird geprüft: das Verhältnis von Modulleistung zu Wechselrichter, die Schieflast und die vereinfachte Anmeldung.",
+        "by": "Aa da Netzanschluss werd prüaft: as Verhältnis vo da Modulleistung zum Wechselrichter, de Schieflast und de vereinfachte Anmeldung."
+      }
+    },
+    {
+      "title": "Batteriespeicher",
+      "clip": "cables",
+      "marks": [
+        {
+          "point": "m-battery",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "de": "Planst du einen Batteriespeicher, siehst du, ob Spannung und Anzahl der Batterien zum Wechselrichter passen, und wie viel Energie du nutzen kannst.",
+        "by": "Wennst an Batteriespeicher planst, siehgst, ob Spannung und Anzoi vo de Batterien zum Wechselrichter passn, und wia vui Energie du nutzn konnst."
+      }
+    },
+    {
+      "title": "Kabel und Sicherungen",
+      "clip": "cables-end",
+      "marks": [
+        {
+          "point": "m-cables",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "de": "Für Kabel und Sicherungen gibst du nur die Längen an. Das Programm schlägt Querschnitte und Sicherungen vor und berechnet den Spannungsfall. Oder du gibst den Querschnitt vor und lässt ihn prüfen.",
+        "by": "Fia Kabel und Sicherungen gibst grod de Längen o. As Programm schlogt Querschnitte und Sicherungen vor und rechnet an Spannungsfall aus. Oda du gibst an Querschnitt vor und lasst'n prüafn."
+      }
+    },
+    {
+      "title": "Der Bericht",
+      "clip": "report",
+      "click": "pdf",
+      "text": {
+        "de": "Alles zusammen steht im Bericht, mit den Regeln und Formeln, damit man nachrechnen kann. Du speicherst ihn als PDF, als HTML oder als Markdown.",
+        "by": "Ois zamm steht im Bericht, mit de Regln und Formln, damit ma nachrechna ko. Du speicherst'n ois PDF, ois HTML oda ois Markdown."
+      }
+    },
+    {
+      "title": "Alles in einem Paket",
+      "clip": "main",
+      "click": "zip",
+      "text": {
+        "de": "Mit ZIP exportieren packst du Bericht, Datenblätter und Projektdatei in ein Paket, zum Beispiel für deinen Elektriker.",
+        "by": "Mit ZIP exportieren packst Bericht, Datenblätter und Projektdatei in oa Paket, zum Beispui fia dein Elektriker."
+      }
+    },
+    {
+      "title": "Datenblatt einlesen",
+      "clip": "import",
+      "text": {
+        "de": "Dein Modul fehlt noch? Dann lies das Datenblatt des Herstellers ein. Das Programm sucht die Werte im PDF, gleich für die ganze Serie. Was es nicht findet, bleibt leer. Du prüfst alles, bevor du es übernimmst.",
+        "by": "Dei Modul fehlt no? Nacha lies as Datenblatt vom Hersteller ei. As Programm suacht de Werte im PDF, glei fia de ganze Serie. Wos ned findt, bleibt laar. Du prüafst ois, bevor'st as übernimmst."
+      }
+    },
+    {
+      "title": "Komponentendatenbank",
+      "clip": "database",
+      "text": {
+        "de": "In der Komponentendatenbank findest du alle Module, Wechselrichter und Batterien. Einige Serien sind schon dabei. Du kannst sie ändern und eigene anlegen.",
+        "by": "In da Komponentendatenbank findst olle Module, Wechselrichter und Batterien. A paar Serien san scho dabei. Du konnst as ändern und eigene olegn."
+      }
+    },
+    {
+      "title": "Hilfe im Programm",
+      "clip": "manual",
+      "then": {
+        "clip": "light",
+        "at": 0.55
+      },
+      "text": {
+        "de": "Das Handbuch öffnest du mit der Taste F eins. AnWa-Solar gibt es auf Deutsch und Englisch, in einer dunklen und einer hellen Darstellung.",
+        "by": "As Handbuch machst mit da Tastn F oans auf. AnWa-Solar gibt's auf Deitsch und Englisch, in ana dunkln und ana helln Darstellung."
+      }
+    },
+    {
+      "title": "Deine Daten bleiben bei dir",
+      "card": true,
+      "text": {
+        "de": "Deine Projekte bleiben auf deinem Computer. Das Programm überträgt nichts ins Internet und braucht keine Verbindung, auch nicht zum Einlesen der Datenblätter.",
+        "by": "Deine Projekte bleibn auf deim Computer. As Programm schickt nix ins Internet und braucht koa Verbindung, aa ned zum Eilesn vo de Datenblätter."
+      }
+    },
+    {
+      "title": "Gut zu wissen",
+      "card": true,
+      "text": {
+        "de": "AnWa-Solar ist eine Planungshilfe. Ertrag und Wirtschaftlichkeit berechnet es nicht. Prüfung und Anschluss gehören in die Hand einer Elektrofachkraft.",
+        "by": "AnWa-Solar is a Planungshilf. Ertrag und Wirtschaftlichkeit rechnet's ned aus. Prüfung und Anschluss ghern in de Händ vo ana Elektrofachkraft. Pfiat di!"
+      }
+    }
+  ]
+}

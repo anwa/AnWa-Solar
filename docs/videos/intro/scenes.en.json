@@ -1,0 +1,182 @@
+{
+  "product": "AnWa-Solar",
+  "version": "1.2.2",
+  "maxSeconds": 300,
+  "voiceNote": "Computer-generated voice",
+  "languages": [
+    {
+      "id": "en",
+      "track": "English",
+      "iso": "eng",
+      "voice": "Gfpl8Yo74Is0W6cPUWWT",
+      "voiceName": "Max - eLearning, Documentary, Friendly"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "Does the string fit?",
+      "clip": "main",
+      "card": true,
+      "text": {
+        "en": "How many solar modules can you connect in series, and will the inverter cope with that on a freezing morning? AnWa-Solar works it out for you."
+      }
+    },
+    {
+      "title": "Projects",
+      "clip": "projects",
+      "text": {
+        "en": "Every system is a project of its own, with customer, address and note. At the start you open the last one or create a new one. Saving is automatic."
+      }
+    },
+    {
+      "title": "Inverter and modules",
+      "clip": "main",
+      "then": {
+        "clip": "strings",
+        "at": 0.4
+      },
+      "text": {
+        "en": "You choose the inverter and a module for each input. With the sliders you set how many modules sit in a string and how many strings run in parallel."
+      }
+    },
+    {
+      "title": "The result at once",
+      "clip": "strings",
+      "marks": [
+        {
+          "point": "m-window",
+          "from": 0.25,
+          "to": 0.62
+        }
+      ],
+      "text": {
+        "en": "You see the result at once. The bar shows whether the voltage is within the working range of the inverter, in the cold and in the heat. Below it are voltage, current and power with their limits."
+      }
+    },
+    {
+      "title": "Too many modules",
+      "clip": "limit",
+      "marks": [
+        {
+          "point": "m-notes",
+          "from": 0.35,
+          "to": 0.95
+        }
+      ],
+      "text": {
+        "en": "If there are too many modules, it turns red. The program tells you which limit is violated and how many modules are possible at most."
+      }
+    },
+    {
+      "title": "Safety margin",
+      "clip": "cables-end",
+      "marks": [
+        {
+          "point": "m-limits",
+          "from": 0.3,
+          "to": 0.95
+        }
+      ],
+      "text": {
+        "en": "You set the temperatures and the safety margin yourself. Here you see the values from the datasheet, and next to them the stricter limits used for the calculation."
+      }
+    },
+    {
+      "title": "Grid connection",
+      "clip": "cables",
+      "marks": [
+        {
+          "point": "m-grid",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "en": "The grid connection is checked, too: the ratio of module power to inverter power, the unbalanced load and the German rules for simplified registration."
+      }
+    },
+    {
+      "title": "Battery storage",
+      "clip": "cables",
+      "marks": [
+        {
+          "point": "m-battery",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "en": "If you plan battery storage, you see whether the voltage and the number of batteries suit the inverter, and how much energy you can use."
+      }
+    },
+    {
+      "title": "Cables and fuses",
+      "clip": "cables-end",
+      "marks": [
+        {
+          "point": "m-cables",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ],
+      "text": {
+        "en": "For cables and fuses you only enter the lengths. The program suggests cross-sections and fuses and calculates the voltage drop. Or you set the cross-section and have it checked."
+      }
+    },
+    {
+      "title": "The report",
+      "clip": "report",
+      "click": "pdf",
+      "text": {
+        "en": "Everything comes together in the report, with the rules and formulas, so that others can check it. You save it as PDF, as HTML or as Markdown."
+      }
+    },
+    {
+      "title": "Everything in one package",
+      "clip": "main",
+      "click": "zip",
+      "text": {
+        "en": "With Export ZIP you put the report, the datasheets and the project file into one package, for example for your electrician."
+      }
+    },
+    {
+      "title": "Reading a datasheet",
+      "clip": "import",
+      "text": {
+        "en": "Your module is missing? Then read in the datasheet of the manufacturer. The program looks for the values in the PDF, for the whole series at once. What it does not find stays empty. You check everything before you apply it."
+      }
+    },
+    {
+      "title": "Component database",
+      "clip": "database",
+      "text": {
+        "en": "In the component database you find all modules, inverters and batteries. Some series are already included. You can change them and add your own."
+      }
+    },
+    {
+      "title": "Help in the program",
+      "clip": "manual",
+      "then": {
+        "clip": "light",
+        "at": 0.55
+      },
+      "text": {
+        "en": "You open the manual with the F one key. AnWa-Solar is available in German and English, in a dark and a light mode."
+      }
+    },
+    {
+      "title": "Your data stays with you",
+      "card": true,
+      "text": {
+        "en": "Your projects stay on your computer. The program sends nothing to the internet and needs no connection, not even for reading datasheets."
+      }
+    },
+    {
+      "title": "Good to know",
+      "card": true,
+      "text": {
+        "en": "AnWa-Solar is a planning aid. It does not calculate yield or profitability. Checking and connecting the system is a job for a qualified electrician."
+      }
+    }
+  ]
+}
