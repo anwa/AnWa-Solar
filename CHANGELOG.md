@@ -2,7 +2,7 @@
 
 All user-visible changes of AnWa-Solar.
 
-## Unreleased
+## v1.2.3 (2026-12-30)
 
 - Fixed: The German manual showed its pages in the tree with English names from the files ("Battery", "Getting started") and in alphabetical order. It now has its German titles in the same order as the English manual.
 
