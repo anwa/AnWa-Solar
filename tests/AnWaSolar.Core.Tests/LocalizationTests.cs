@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 
 using AnWaSolar.Core.Calculation;
 using AnWaSolar.Core.Localization;
+using AnWaSolar.Core.Models;
 
 using static AnWaSolar.Core.Tests.StringCalculatorTests;
 
@@ -63,6 +64,38 @@ public sealed partial class LocalizationTests
             Assert.Contains("## Wechselrichter", report, StringComparison.Ordinal);
             Assert.Contains("Stringspannung Voc: min=", report, StringComparison.Ordinal);
             Assert.Matches(@"\d,\d V", report); // decimal comma
+        }
+        finally
+        {
+            L.SetLanguage(L.English);
+            CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    [Theory]
+    [InlineData(1, "einphasig")]
+    [InlineData(3, "dreiphasig")]
+    public void German_AC_and_cable_cards_contain_no_English_words(int phases, string expected)
+    {
+        CultureInfo previous = CultureInfo.CurrentCulture;
+        try
+        {
+            L.SetLanguage(L.German);
+            CultureInfo.CurrentCulture = L.Culture;
+            Inverter inverter = Deye18K();
+            inverter.AcPhases = phases;
+            StringConfiguration strings = Aiko(1, 11);
+            strings.SelectedModule!.CableLengthPlusMm = 200;
+            strings.SelectedModule.CableLengthMinusMm = 320;
+            strings.SelectedModule.CableCrossSectionMm2 = 4;
+            StringCalculationResult result = StringCalculator.Calculate(inverter, [strings], Parameters());
+            var settings = new CableSettings { DcLengthsM = [18], AcLengthM = 12 };
+            CableTables tables = CableTables.Load(Path.Combine(AppContext.BaseDirectory, "Data", CableTables.FileName), out _)!;
+
+            ResultOverview overview = ResultPresenter.Present(result, CableCalculator.Calculate(result, settings, tables), settings);
+
+            Assert.EndsWith("· " + expected, overview.Ac!.Subtitle, StringComparison.Ordinal);
+            Assert.Contains(overview.Cables!.Rows, r => r.Quantity == "MPPT 1 Modulanschlusskabel" && r.Limit == "Datenblatt");
         }
         finally
         {

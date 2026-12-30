@@ -234,6 +234,8 @@
   "Feed-in limit": "Einspeisebegrenzung",
   "{0} % of the PV peak power": "{0} % der PV-Spitzenleistung",
   "phases not stated": "Phasen nicht angegeben",
+  "single-phase": "einphasig",
+  "three-phase": "dreiphasig",
   "1 note": "1 Hinweis",
   "MPPT {0} string cables": "MPPT {0} Strangkabel",
   "not sized": "nicht bemessen",

@@ -2,6 +2,11 @@
 
 All user-visible changes of AnWa-Solar.
 
+## v1.2.2 (2026-12-30)
+
+- Fixed: In the German user interface, the headings and the legend of the MPPT result cards turned English as soon as a value was changed, for example with a slider.
+- Fixed: "three-phase" and "single-phase" in the card **AC side and grid connection** and "datasheet" in the card **Cables and fuses** were not translated into German.
+
 ## v1.2.1 (2026-12-29)
 
 - Fixed: When the folder in `ANWA_SOLAR_DATA` cannot be created or written, AnWa-Solar ended at the start without a message. It now names the variable, the folder and the reason, and does not use the normal data folder instead.
