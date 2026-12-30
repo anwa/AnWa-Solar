@@ -113,5 +113,22 @@
       "kind": "toc",
       "path": "docs/manual"
     }
+  },
+  "videos": {
+    "de": {
+      "file": "dist/videos/AnWa-Solar-Vorstellung.mp4",
+      "poster": "screenshots/video.png",
+      "note": {
+        "de": "2:56 Minuten, mit deutschen Untertiteln. Das Video zeigt Version 1.2.3 mit erfundenen Daten. Die Stimmen sind künstlich erzeugt.",
+        "en": "2:56 minutes, in German with German subtitles. The video shows version 1.2.3 with invented data. The voices are computer-generated."
+      }
+    },
+    "en": {
+      "file": "dist/videos/AnWa-Solar-Introduction.mp4",
+      "poster": "screenshots/video.en.png",
+      "note": {
+        "en": "2:50 minutes, with English subtitles. The video shows version 1.2.3 with invented data. The voice is computer-generated."
+      }
+    }
   }
 }
