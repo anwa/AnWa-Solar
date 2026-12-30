@@ -44,7 +44,7 @@
     <ManualFolder>$(MSBuildThisFileDirectory)..\..\docs\manual\</ManualFolder>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="$(ManualFolder)**\*.md;$(ManualFolder)toc.json" LogicalName="manual/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ManualFolder)**\*.md;$(ManualFolder)**\toc.json" LogicalName="manual/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Build information for the About window: commit of the application and build date. -->

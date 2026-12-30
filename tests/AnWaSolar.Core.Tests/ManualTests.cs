@@ -107,6 +107,19 @@ public sealed partial class ManualTests
         }
     }
 
+    [Theory]
+    [InlineData("en", "AnWa-Solar Manual", "Battery Storage")]
+    [InlineData("de", "AnWa-Solar Handbuch", "Batteriespeicher")]
+    public void Shipped_manual_has_titles_and_order_from_its_own_toc(string language, string title, string battery)
+    {
+        ManualIndex index = new(ManualResources.Load(typeof(ManualTests).Assembly, language));
+
+        Assert.Equal(title, index.Title);
+        Assert.Equal("Start", index.Tree[0].Title);
+        Assert.Equal("getting-started.md", index.Tree[1].Path);
+        Assert.Equal(battery, index.TitleOf("battery.md"));
+    }
+
     [GeneratedRegex(@"\]\(([^)\s]+)\)")]
     private static partial Regex MarkdownLink();
 }

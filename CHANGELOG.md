@@ -2,6 +2,10 @@
 
 All user-visible changes of AnWa-Solar.
 
+## Unreleased
+
+- Fixed: The German manual showed its pages in the tree with English names from the files ("Battery", "Getting started") and in alphabetical order. It now has its German titles in the same order as the English manual.
+
 ## v1.2.2 (2026-12-30)
 
 - Fixed: In the German user interface, the headings and the legend of the MPPT result cards turned English as soon as a value was changed, for example with a slider.
