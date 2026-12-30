@@ -26,8 +26,22 @@ public static class UiTranslator
             if (e.NewValue is true)
             {
                 Translate(d);
+
+                // A data template that is built again, for example the result cards after a change, connects its elements
+                // before it sets their texts, so they are translated once more when they are loaded, before they are drawn.
+                if (d is FrameworkElement { IsLoaded: false } element && L.Language != L.English)
+                {
+                    element.Loaded += OnElementLoaded;
+                }
             }
         }));
+
+    private static void OnElementLoaded(object sender, RoutedEventArgs e)
+    {
+        var element = (FrameworkElement)sender;
+        element.Loaded -= OnElementLoaded;
+        Translate(element);
+    }
 
     /// <summary>Gets whether the element belongs to a translated window.</summary>
     public static bool GetActive(DependencyObject element) => (bool)element.GetValue(ActiveProperty);

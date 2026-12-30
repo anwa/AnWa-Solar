@@ -252,7 +252,7 @@ public static class ResultPresenter
         var notes = ac.Checks.Select(c => new ResultNote(CalculationTextFormatter.FormatAcCheck(c, ac), c.State)).ToList();
         ResultState state = ac.Checks.Select(c => c.State).Where(s => s != ResultState.Neutral).DefaultIfEmpty(ResultState.Ok).Max();
         int issues = ac.Checks.Count(c => c.State is ResultState.Error or ResultState.Warning);
-        string subtitle = $"{inv.Manufacturer} {inv.Model} · " + (ac.Phases is { } phases ? (phases == 1 ? "single-phase" : "three-phase") : L.T("phases not stated"));
+        string subtitle = $"{inv.Manufacturer} {inv.Model} · " + (ac.Phases is { } phases ? (phases == 1 ? L.T("single-phase") : L.T("three-phase")) : L.T("phases not stated"));
         return new AcView(subtitle, state, issues == 0 ? "OK" : issues == 1 ? L.T("1 note") : L.F($"{issues} notes"), rows, notes);
     }
 
@@ -282,7 +282,7 @@ public static class ResultPresenter
                 cableState));
             rows.Add(new AcRow(L.F($"MPPT {d.MpptIndex} module leads"),
                 L.F($"{d.ModulesPerString} × {Number(d.LeadLengthPerModuleM, "0.##")} m · {Number(d.LeadCrossSectionMm2, "0.#")} mm² · {Number(d.LeadDropPct, "F2")} %"),
-                d.LeadsFromDatasheet ? "datasheet" : L.T("your default"), ResultState.Neutral));
+                d.LeadsFromDatasheet ? L.T("datasheet") : L.T("your default"), ResultState.Neutral));
             rows.Add(new AcRow(L.F($"MPPT {d.MpptIndex} string fuses"),
                 d.FuseRequired ? (d.FuseRatingA is { } f ? L.F($"gPV {Number(f, "F0")} A") : L.T("no rating fits")) : L.T("not needed"),
                 d.FuseRequired ? L.F($"{Number(d.FuseMinA!.Value, "F1")} … {Number(d.FuseMaxA!.Value, "F1")} A") : None,
