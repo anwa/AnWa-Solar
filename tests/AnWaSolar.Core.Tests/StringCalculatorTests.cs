@@ -225,6 +225,19 @@ public sealed class StringCalculatorTests
     }
 
     [Fact]
+    public void Too_many_parallel_strings_exceed_the_short_circuit_current()
+    {
+        MpptResult mppt = CalculateSingle(modules: 11, strings: 4);
+
+        // ISC per string at 70 °C: 14.05 A × 1.0225 = 14.366 A, the higher value of both temperatures;
+        // limit with safety margin: 54 A × 0.95 = 51.3 A.
+        LimitViolation current = Assert.Single(mppt.Violations, v => v.Kind == ViolationKind.ShortCircuitCurrent);
+        Assert.Equal(4 * 14.05 * 1.0225, current.Actual, Precision);
+        Assert.Equal(51.3, current.Limit, Precision);
+        Assert.Equal(3, current.Recommendation);
+    }
+
+    [Fact]
     public void Too_much_power_per_mppt_is_reported()
     {
         MpptResult mppt = CalculateSingle(modules: 14, strings: 2);
