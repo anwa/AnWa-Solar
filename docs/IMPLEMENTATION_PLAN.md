@@ -4,7 +4,7 @@ This plan brings AnWa-Solar in line with `AGENTS.md` and then extends it. Each m
 
 ## Overview
 
-**21 done, 0 in progress, 1 partly done, 0 open** (as of 2027-01-02)
+**22 done, 0 in progress, 0 partly done, 0 open** (as of 2027-01-02)
 
 ### ✅ Done
 
@@ -12,6 +12,7 @@ This plan brings AnWa-Solar in line with `AGENTS.md` and then extends it. Each m
 |---|---|---|---|---|
 | ✅ M1 | [Repository rules](#m1--repository-rules-main-documentation-only) | 2026-11-24, no version of its own | 2 of 2 | commits `5ebd448` and `ca090d2`, contained in tag `v0.3.0` |
 | ✅ M2 | [Project structure and build](#m2--project-structure-and-build-refactorproject-structure-v030) | v0.3.0, 2026-11-24 | 6 of 6 | merge `0bf2b7a`, tag `v0.3.0`, [changelog](../CHANGELOG.md#v030-2026-11-24) |
+| ✅ M3 | [Calculation core](#m3--calculation-core-featurecalculation-core-v040) | v0.4.0, 2026-11-24, last test added on 2027-01-02 | 5 of 5 | merge `943f44d`, tag `v0.4.0`, [changelog](../CHANGELOG.md#v040-2026-11-24), `StringCalculatorTests` |
 | ✅ M4 | [Settings and logging](#m4--settings-and-logging-featureuser-settings-v050) | v0.5.0, 2026-11-24 | 4 of 4 | merge `e0610db`, tag `v0.5.0`, [changelog](../CHANGELOG.md#v050-2026-11-24) |
 | ✅ M5 | [Master data robustness](#m5--master-data-robustness-fixmaster-data-v060) | v0.6.0, 2026-11-24 | 2 of 2 | merge `daf829c`, tag `v0.6.0`, [changelog](../CHANGELOG.md#v060-2026-11-24) |
 | ✅ M6 | [English translation](#m6--english-translation-refactorenglish-v070) | v0.7.0, 2026-11-24 | 3 of 3 | merge `516895a`, tag `v0.7.0`, [changelog](../CHANGELOG.md#v070-2026-11-24) |
@@ -38,9 +39,7 @@ No milestone is in progress.
 
 ### 🔶 Partly done
 
-| No. | Milestone | Finished | Missing | Steps done |
-|---|---|---|---|---|
-| 🔶 M3 | [Calculation core](#m3--calculation-core-featurecalculation-core-v040) | v0.4.0, 2026-11-24: the calculation core with all checks (merge `943f44d`, tag `v0.4.0`, [changelog](../CHANGELOG.md#v040-2026-11-24)) | a test in which the short-circuit current exceeds its limit; the other seven limit checks have one | 4 of 5 |
+No milestone is partly done.
 
 ### Open
 
@@ -66,12 +65,12 @@ No milestone is open.
 
 ## M3 – Calculation core (`feature/calculation-core`, v0.4.0)
 
-> 🔶 **Partly done:** the calculation core with all checks since v0.4.0 (2026-11-24). One test is missing: no test lets the short-circuit current exceed its limit. Nobody works on it now.
+> ✅ **Done** on 2026-11-24 with v0.4.0. The missing test for a short-circuit current above its limit was added on 2027-01-02, without a new version.
 
 - [x] One string calculation in Core that returns a result object (temperature-corrected values, limit checks, allowed module and string ranges, messages); the live results and the report both use it
 - [x] Disabled MPPTs are skipped in the report as in the live results
 - [x] The report also checks the maximum number of strings per MPPT
-- [ ] Tests with worked examples from real datasheets for every check
+- [x] Tests with worked examples from real datasheets for every check
 - [x] Tmin and Tmax are cell temperatures (default Tmax 70 °C); optional VMPP temperature coefficient with the PMAX coefficient as fallback
 
 ## M4 – Settings and logging (`feature/user-settings`, v0.5.0)
